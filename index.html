@@ -93,7 +93,7 @@ function go(t){tab=t;render()}
 function render(){let T=TABS.slice();if(adm)T.push(['set','CFO Controls']);
 $('#nav').innerHTML=T.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
 const lu=D.vers[0];$('#ver').textContent='Live · v'+D.ver+(lu?' · '+lu.t:'');
-$('#hb').innerHTML=adm?`<button class="g s" onclick="logout()">Exit CFO mode</button>`:canEdit?`<button class="g s" onclick="login()">CFO Login</button>`:'';
+$('#hb').innerHTML=adm?`<button class="g s" onclick="logout()">Exit CFO mode</button>`:`<button class="g s" onclick="login()">CFO Login</button>`;
 $('#pend').innerHTML=adm&&D.dl.length?`<div class="pend"><span><b>${D.dl.length}</b>unpublished change${D.dl.length>1?'s':''} – visible only to you until you submit</span><button class="s" onclick="review()">Review &amp; Final Submit</button></div>`:'';
 $('#app').style.animation='none';$('#app').offsetHeight;$('#app').style.animation='';
 $('#app').innerHTML=({dash,ana,mth,stu,pay,bank,exp,rep,his,set})[tab]();fx()}
@@ -110,7 +110,7 @@ $('#mb').innerHTML=h;$('#md').style.display='flex';window.subm=()=>{const v={};f
 const bopts=()=>D.banks.map(b=>[b.id,b.name]);
 function tbl(h,r,empty){return`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.length?r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="mut">${empty}</td></tr>`}</tbody></table></div>`}
 /* auth */
-function login(){info(`<h2 style="margin-top:0">CFO Login</h2><input id="lp" type="password" inputmode="numeric" placeholder="CFO PIN" onkeydown="if(event.key=='Enter')doLogin()"><div id="fe" class="err"></div><div class="row" style="margin-top:12px"><button onclick="doLogin()">Unlock</button><button class="g" onclick="cm()">Cancel</button></div><p class="mut" style="font-size:12px">First-time PIN: 1234 – change it in CFO Controls.</p>`,false);setTimeout(()=>$('#lp').focus(),50)}
+function login(){info(`<h2 style="margin-top:0">CFO Login</h2><input id="lp" type="password" inputmode="numeric" placeholder="CFO PIN" onkeydown="if(event.key=='Enter')doLogin()"><div id="fe" class="err"></div><div class="row" style="margin-top:12px"><button onclick="doLogin()">Unlock</button><button class="g" onclick="cm()">Cancel</button></div><p class="mut" style="font-size:12px">First-time PIN: 1234 – change it in CFO Controls.</p>${canEdit?'':'<p class="mut" style="font-size:12px">To publish updates for everyone, open this same link while signed in to the page owner’s Claude account.</p>'}`,false);setTimeout(()=>$('#lp').focus(),50)}
 function doLogin(){if($('#lp').value!==D.pin){$('#fe').textContent='Wrong PIN';return}adm=true;try{const r=JSON.parse(localStorage.getItem(DK)||'null');if(r&&r.ver===D.ver)D=r.D}catch(e){}cm();render()}
 function logout(){adm=false;D=JSON.parse(PUB);render()}
 /* dashboard */
